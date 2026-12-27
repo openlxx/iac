@@ -17,14 +17,15 @@ bootstrap/           private DigitalOcean Spaces state bucket script and recover
 `digitalocean/main/` manages:
 
 - the `OpenLXX` DigitalOcean Project and the operator SSH key
-- the openlxx.org Droplet (`openlxx.org-0`, `s-1vcpu-2gb`, `sfo2`) and its Reserved IP
+- the openlxx.org Droplet (`openlxx.org-0`, `s-1vcpu-2gb`, `sfo2`), its Reserved IP, and a Cloud Firewall
+  allowing inbound TCP `22`, `80` and `443` only
 - the review council's managed Postgres 18 cluster (`openlxx-postgres`)
 - `openlxx-recordings`, a private, versioned Space for the pronunciations recorded by the review
   council ([openlxx.org#470](https://github.com/openlxx/openlxx.org/issues/470)); old versions and
   deleted recordings expire after 30 days
 - the Porkbun DNS records for `openlxx.org` and `openseptuagint.org`
 
-All but the Space were made by hand and imported. What runs on the Droplet, and the database's schema,
+All but the Space and the firewalls were made by hand and imported. What runs on the Droplet, and the database's schema,
 belong to [openlxx.org](https://github.com/openlxx/openlxx.org#deployment), not here.
 
 ## Getting started
