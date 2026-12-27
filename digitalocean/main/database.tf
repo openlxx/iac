@@ -17,3 +17,13 @@ resource "digitalocean_database_cluster" "council" {
     prevent_destroy = true
   }
 }
+
+# Only the site's server may connect.
+resource "digitalocean_database_firewall" "council" {
+  cluster_id = digitalocean_database_cluster.council.id
+
+  rule {
+    type  = "droplet"
+    value = digitalocean_droplet.site.id
+  }
+}
